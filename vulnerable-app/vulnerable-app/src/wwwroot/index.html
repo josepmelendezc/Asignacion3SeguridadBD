@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Portal v1.0</title>
+    <meta name="description" content="A seemingly secure portal that is actually highly vulnerable to SQL injections.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <main class="container">
+        <section class="login-panel glass-panel">
+            <header>
+                <div class="logo-area">
+                    <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <h1>SecureSphere Data Vault</h1>
+                </div>
+                <p>Authorized personnel only. All access attempts are logged.</p>
+            </header>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="username" name="username" placeholder="e.g. admin" autocomplete="off" required>
+                        <span class="focus-border"></span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="off" required>
+                        <span class="focus-border"></span>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn-primary" id="submitBtn">
+                        <span class="btn-text">Authenticate</span>
+                        <div class="loader hidden"></div>
+                    </button>
+                    <div class="hints">
+                        <small><strong>Hint:</strong> Try <code>user1</code>/<code>password</code></small>
+                        <small><strong>Hack:</strong> Try <code>admin'--</code>/<code>any</code></small>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="results-panel glass-panel">
+            <div class="panel-header">
+                <h2>Execution Results</h2>
+                <div class="status-indicator"></div>
+            </div>
+            
+            <div class="terminal-container">
+                <div class="terminal-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="title">server-response.json</span>
+                </div>
+                <pre><code id="jsonOutput" class="language-json">// Awaiting authentication...</code></pre>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
